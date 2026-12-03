@@ -14,9 +14,11 @@
 
 ## Connecting KOReader
 
-Run **Connect KOReader**. It lists your auth key and two addresses for each way of reaching the server.
+Run **Connect KOReader**. It lists your auth key and two addresses for each way of reaching the server. Enter them in full, including the key at the end.
 
-Many e-readers cannot find `.local` addresses. Use an address with an IP number while the reader is on your home network, and start with a plain `http://` one. Plain HTTP is not encrypted, so use it only on a network you trust; away from home, use an `https://` address on a domain you have added to the Web UI.
+If you have added a domain to the Web UI, use its `https://` address: it works from anywhere that can reach the domain.
+
+Without a domain, use an address with an IP number while the reader is on your home network, since many e-readers cannot find `.local` addresses. If your reader cannot connect over `https://`, you can enable a plain `http://` IP address for the Web UI in StartOS, then run the action again. Plain HTTP is not encrypted, so anyone on that network can read your auth key.
 
 **Browse and download books**
 
