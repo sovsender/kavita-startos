@@ -1,0 +1,18 @@
+# Updating the upstream version
+
+Upstream is the `jvmilazz0/kavita` Docker image, pinned by tag in `startos/manifest/index.ts`.
+
+## Determining the upstream version
+
+```bash
+gh release view -R Kareadita/Kavita --json tagName -q .tagName
+curl -s "https://hub.docker.com/v2/repositories/jvmilazz0/kavita/tags?page_size=100" | jq -r '.results[].name' | grep -v nightly
+```
+
+Image tags can be shorter than release names (release `v0.9.1.4` is image `0.9.1`). Check the image's build date against the release.
+
+## Applying the bump
+
+1. Set `dockerTag` in `startos/manifest/index.ts` to the new image tag.
+2. Set `version` in `startos/versions/current.ts` to the release number with `:0` (no `v`), and update the release notes.
+3. Check that Kavita still logs the password reset link (`startos/utils.ts` reads it) and that the account endpoints used there and in `startos/init/setupAdmin.ts` are unchanged.
