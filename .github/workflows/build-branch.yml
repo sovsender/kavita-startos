@@ -20,7 +20,7 @@ jobs:
         run: |
           start-cli init-key
           mkdir -p .startos
-          cp ~/.startos/developer.key.pem .startos/build-key
+          cp ~/.startos/id.key.pem .startos/build.key.pem
       - run: npm ci
       - run: make
       - uses: actions/upload-artifact@v7
