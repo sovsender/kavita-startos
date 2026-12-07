@@ -29,6 +29,9 @@ const dict = {
   'Progress sync server': 25,
   'Creating the Kavita administrator': 26,
   'Create your Kavita sign-in': 27,
+  'Shared Volumes': 28,
+  'Not available: ${names}': 29,
+  'Available under /mnt/volumes: ${names}': 30,
 } as const
 
 /**

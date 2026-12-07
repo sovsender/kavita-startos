@@ -30,6 +30,9 @@ export default {
     25: 'Servidor de sincronización',
     26: 'Creando el administrador de Kavita',
     27: 'Crea tu acceso a Kavita',
+    28: 'Volúmenes compartidos',
+    29: 'No disponible: ${names}',
+    30: 'Disponible en /mnt/volumes: ${names}',
   },
   de_DE: {
     0: 'Starte Kavita!',
@@ -60,6 +63,9 @@ export default {
     25: 'Synchronisierungsserver',
     26: 'Kavita-Administrator wird angelegt',
     27: 'Erstelle deine Kavita-Anmeldung',
+    28: 'Geteilte Volumes',
+    29: 'Nicht verfügbar: ${names}',
+    30: 'Verfügbar unter /mnt/volumes: ${names}',
   },
   pl_PL: {
     0: 'Uruchamianie Kavita!',
@@ -90,6 +96,9 @@ export default {
     25: 'Serwer synchronizacji',
     26: 'Tworzenie administratora Kavity',
     27: 'Utwórz dane logowania do Kavity',
+    28: 'Woluminy współdzielone',
+    29: 'Niedostępne: ${names}',
+    30: 'Dostępne w /mnt/volumes: ${names}',
   },
   fr_FR: {
     0: 'Démarrage de Kavita !',
@@ -120,5 +129,8 @@ export default {
     25: 'Serveur de synchronisation',
     26: "Création de l'administrateur Kavita",
     27: 'Créez votre identifiant Kavita',
+    28: 'Volumes partagés',
+    29: 'Indisponible : ${names}',
+    30: 'Disponible sous /mnt/volumes : ${names}',
   },
 } satisfies Record<string, LangDict>

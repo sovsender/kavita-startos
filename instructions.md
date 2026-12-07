@@ -8,9 +8,11 @@
 ## Getting set up
 
 1. Run **Set Admin Password** and keep the username and password.
-2. To give Kavita your books, install FileBrowser Quantum or Nextcloud and put your books there. Kavita wants each series (or book) in its own folder inside the library folder.
-3. Run **Select Book Sources** and pick where they are.
-4. Open the **Web UI**, sign in, and add a library. Choose a folder under `/mnt/filebrowser` or `/mnt/nextcloud/data/{username}/files`.
+2. To give Kavita your books, put them in a StartOS shared volume (**Settings > Shared Volumes**) and give Kavita access to it, or install FileBrowser Quantum or Nextcloud and put your books there. Kavita wants each series (or book) in its own folder inside the library folder.
+3. For FileBrowser Quantum or Nextcloud, run **Select Book Sources** and pick where they are. Shared volumes need no action: they are available as soon as Kavita has access.
+4. Open the **Web UI**, sign in, and add a library. Choose a folder under `/mnt/volumes/<volume name>`, `/mnt/filebrowser` or `/mnt/nextcloud/data/{username}/files`.
+
+If you rename a shared volume in StartOS, edit your Kavita library to use its new `/mnt/volumes/<new name>` path.
 
 ## Connecting KOReader
 
