@@ -29,7 +29,7 @@ export const sharedVolumePath = (name: string) => `/mnt/volumes/${name}`
 
 export const kavitaMounts = () =>
   sdk.Mounts.of().mountVolume({
-    volumeId: 'config',
+    volume: sdk.volumes.config,
     subpath: null,
     mountpoint: '/kavita/config',
     readonly: false,
