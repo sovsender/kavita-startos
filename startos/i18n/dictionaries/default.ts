@@ -23,7 +23,7 @@ const dict = {
   "Show the administrator's catalog and progress sync addresses for KOReader.": 19,
   'Kavita is not ready, or the StartOS auth key was removed. In Kavita, copy your key from User Settings.': 20,
   'This account has no OPDS auth key': 21,
-  'Pick an address your reader can reach. Sign in to progress sync with the username, and the auth key as the password. These contain your auth key: keep them private.': 22,
+  'Pick an address your reader can reach. To type a URL into KOReader, enter the address, then the path, then the auth key. Or copy the full URL. Sign in to progress sync with the username, and the auth key as the password. Keep the auth key private.': 22,
   'Auth key': 23,
   'OPDS catalog': 24,
   'Progress sync server': 25,
@@ -32,6 +32,9 @@ const dict = {
   'Shared Volumes': 28,
   'Not available: ${names}': 29,
   'Available under /mnt/volumes: ${names}': 30,
+  Address: 31,
+  'OPDS path': 32,
+  'Progress sync path': 33,
 } as const
 
 /**

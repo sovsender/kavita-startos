@@ -12,6 +12,18 @@ export const adminUsername = 'admin'
 // Name of the auth key the package creates for itself, separate from the user's own keys.
 export const startosKeyName = 'StartOS'
 
+// One line of an action's result.
+export const textField = (name: string, value: string, masked = false) => ({
+  type: 'single' as const,
+  name,
+  description: null,
+  value,
+  masked,
+  copyable: true,
+  qr: false,
+  launchable: false,
+})
+
 // Each shared volume a user grants Kavita appears here, by name.
 export const sharedVolumePath = (name: string) => `/mnt/volumes/${name}`
 

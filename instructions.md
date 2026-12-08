@@ -16,7 +16,7 @@ If you rename a shared volume in StartOS, edit your Kavita library to use its ne
 
 ## Connecting KOReader
 
-Run **Connect KOReader**. It lists your auth key and two addresses for each way of reaching the server. Enter them in full, including the key at the end.
+Run **Connect KOReader**. It lists your auth key, and for each way of reaching the server an address, the two paths, and the two full addresses. To type into KOReader, enter the address, then the path, then the auth key; or copy the full address if you can paste it.
 
 If you have added a domain to the Web UI, use its `https://` address: it works from anywhere that can reach the domain.
 

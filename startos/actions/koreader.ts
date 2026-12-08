@@ -1,18 +1,14 @@
 import { store } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
-import { api, loginWithKey, uiHostId, uiInterfaceId, uiPort } from '../utils'
-
-const field = (name: string, value: string, masked: boolean) => ({
-  type: 'single' as const,
-  name,
-  description: null,
-  value,
-  masked,
-  copyable: true,
-  qr: false,
-  launchable: false,
-})
+import {
+  api,
+  loginWithKey,
+  textField,
+  uiHostId,
+  uiInterfaceId,
+  uiPort,
+} from '../utils'
 
 export const koreader = sdk.Action.withoutInput(
   'koreader',
@@ -28,7 +24,7 @@ export const koreader = sdk.Action.withoutInput(
   }),
   async ({ effects }) => {
     const authKey = await store.read((s) => s.authKey).once()
-    const user = await loginWithKey(authKey!).catch(() => null)
+    const user = authKey ? await loginWithKey(authKey).catch(() => null) : null
     if (!user) {
       throw new Error(
         i18n(
@@ -61,13 +57,13 @@ export const koreader = sdk.Action.withoutInput(
       version: '1',
       title: i18n('Connect KOReader'),
       message: i18n(
-        'Pick an address your reader can reach. Sign in to progress sync with the username, and the auth key as the password. These contain your auth key: keep them private.',
+        'Pick an address your reader can reach. To type a URL into KOReader, enter the address, then the path, then the auth key. Or copy the full URL. Sign in to progress sync with the username, and the auth key as the password. Keep the auth key private.',
       ),
       result: {
         type: 'group',
         value: [
-          field(i18n('Username'), user.username, false),
-          field(i18n('Auth key'), key, true),
+          textField(i18n('Username'), user.username),
+          textField(i18n('Auth key'), key, true),
           ...[...addresses]
             .sort((a, b) => rank(a) - rank(b))
             .map((url) => {
@@ -77,8 +73,15 @@ export const koreader = sdk.Action.withoutInput(
                 name: base,
                 description: null,
                 value: [
-                  field(i18n('OPDS catalog'), `${base}/api/opds/${key}`, true),
-                  field(
+                  textField(i18n('Address'), base),
+                  textField(i18n('OPDS path'), '/api/opds/'),
+                  textField(i18n('Progress sync path'), '/api/koreader/'),
+                  textField(
+                    i18n('OPDS catalog'),
+                    `${base}/api/opds/${key}`,
+                    true,
+                  ),
+                  textField(
                     i18n('Progress sync server'),
                     `${base}/api/koreader/${key}`,
                     true,

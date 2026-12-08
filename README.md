@@ -87,7 +87,7 @@ The actions cover the admin password, where books come from, and connecting KORe
 
 **Select Book Sources** (`book-sources`): run it to give Kavita access to files in FileBrowser Quantum or Nextcloud. Restarts the service. Repeat-safe. Deselecting a source removes the mount; a library pointing into it will find no files.
 
-**Connect KOReader** (`koreader`): run it to get the admin's OPDS and progress sync addresses. Read-only and repeat-safe. It returns the auth key. It fails if the `StartOS` auth key was deleted or rotated in Kavita; the same addresses can then be built from the key under the user settings in Kavita. Other Kavita users get their own key there.
+**Connect KOReader** (`koreader`): run it to get the admin's OPDS and progress sync addresses. Read-only and repeat-safe. It returns the auth key, and for each address the base address, the OPDS and sync paths, and the two full URLs, so the parts can be typed one at a time. It fails if the `StartOS` auth key was deleted or rotated in Kavita; the same addresses can then be built from the key under the user settings in Kavita. Other Kavita users get their own key there.
 
 ## Tasks
 
