@@ -7,7 +7,7 @@ const dict = {
   'The web interface is not ready': 3,
   'Kavita did not issue a password reset link': 4,
   'Web UI': 5,
-  'The Kavita web reader, and the address KOReader connects to': 6,
+  'The Kavita web reader, and the address KOReader and Kobo connect to': 6,
   'Book Sources': 7,
   "- FileBrowser Quantum: mounted at /mnt/filebrowser\n- Nextcloud: each user's files are in /mnt/nextcloud/data/{username}/files": 8,
   'Select Book Sources': 9,

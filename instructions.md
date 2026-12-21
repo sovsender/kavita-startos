@@ -4,6 +4,7 @@
 
 - [Kavita guides](https://wiki.kavitareader.com/guides/*) — libraries, file naming, users and OPDS.
 - [KOReader with Kavita](https://wiki.kavitareader.com/guides/3rdparty/koreader/) — the official KOReader setup guide.
+- [Kobo Sync](https://wiki.kavitareader.com/guides/features/kobo-sync/) — the official Kobo setup guide.
 
 ## Getting set up
 
@@ -36,6 +37,16 @@ Without a domain, use an address with an IP number while the reader is on your h
 Progress sync covers EPUB, PDF and comic archives. Kavita's guide advises against automatic sync, which can overwrite your place; push and pull progress yourself.
 
 Other people on your Kavita server use their own auth key, found in their user settings in Kavita.
+
+## Connecting a Kobo
+
+Kavita can sync books, reading progress and annotations with a Kobo e-reader.
+
+1. In Kavita's server settings, under **General**, set **Host Name** to the address the Kobo will use, for example the `https://` domain you added to the Web UI. Kavita builds the Kobo address from this setting.
+2. Open your account's **Kobo Sync** page in Kavita, choose what to sync, and copy the Kobo Sync address.
+3. Connect the Kobo to a computer and open `.kobo/Kobo/Kobo eReader.conf`. Under `[OneStoreServices]`, set `api_endpoint=` to the copied address. Eject the Kobo and sync it.
+
+Kavita recommends Kobo Sync over `https://` only. Use a domain: an e-reader may not trust the certificate of an address without one. To undo, set `api_endpoint` back to `https://storeapi.kobo.com`.
 
 ## Actions
 

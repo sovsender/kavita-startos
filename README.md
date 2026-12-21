@@ -65,13 +65,13 @@ Both dependencies are optional and only needed to supply book files. Each is req
 
 ## Network Access and Interfaces
 
-One interface serves the web reader, the API, OPDS and KOReader progress sync.
+One interface serves the web reader, the API, OPDS, KOReader progress sync and Kobo Sync.
 
 | Interface | Type | Port | Protocol                  |
 | --------- | ---- | ---- | ------------------------- |
 | `ui`      | ui   | 5000 | HTTP, with TLS by StartOS |
 
-OPDS lives at `/api/opds/<auth key>` and progress sync at `/api/koreader/<auth key>`. The auth key in the path is the credential.
+OPDS lives at `/api/opds/<auth key>`, KOReader progress sync at `/api/koreader/<auth key>` and Kobo Sync at `/Kobo/<auth key>`. The auth key in the path is the credential.
 
 ## Installation and First-Run Flow
 
@@ -83,7 +83,7 @@ The user then sets the password through the task below, and adds libraries insid
 
 The actions cover the admin password, where books come from, and connecting KOReader.
 
-**Set Admin Password** (`set-admin-password`): run it at first setup, or when the admin password is lost. It generates a password, restarts a running service, and applies it once Kavita is up, using Kavita's own password-reset flow (the reset link is read from Kavita's log). Safe to repeat; each run replaces the password. The shown username is `admin` even if the account was renamed. If an `apply-password` step fails, check the service logs and run the action again.
+**Set Admin Password** (`set-admin-password`): run it at first setup, or when the admin password is lost. It generates a password, restarts a running service, and applies it once Kavita is up, using Kavita's own password-reset flow (the reset link is read from Kavita's log). Safe to repeat; each run replaces the password. Kavita signs the account out of its other browser sessions when the reset completes; clients that use an auth key (OPDS, KOReader, Kobo) stay connected. The shown username is `admin` even if the account was renamed. If an `apply-password` step fails, check the service logs and run the action again.
 
 **Select Book Sources** (`book-sources`): run it to give Kavita access to files in FileBrowser Quantum or Nextcloud. Restarts the service. Repeat-safe. Deselecting a source removes the mount; a library pointing into it will find no files.
 
@@ -114,7 +114,7 @@ Kavita's `cache`, `cache-long` and `temp` folders are left out and rebuilt. Book
    A library folder in Kavita is stored as a path, so renaming a shared volume breaks the libraries that use its old path; point them at the new name.
 2. Kavita is served at the root path; changing the base URL is not supported.
 3. Email (invites, send-to-device) and single sign-on are not set up by the package.
-4. The package does not set Kavita's host name setting, so addresses Kavita generates follow the address you are browsing with.
+4. The package does not set Kavita's host name setting, so addresses Kavita generates follow the address you are browsing with. Kobo Sync needs it set, in Kavita, to the address the Kobo uses.
 
 ---
 

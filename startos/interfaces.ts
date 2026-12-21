@@ -9,7 +9,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     name: i18n('Web UI'),
     id: uiInterfaceId,
     description: i18n(
-      'The Kavita web reader, and the address KOReader connects to',
+      'The Kavita web reader, and the address KOReader and Kobo connect to',
     ),
     type: 'ui',
     masked: false,
