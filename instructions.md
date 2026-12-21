@@ -4,17 +4,20 @@
 
 - [Kavita guides](https://wiki.kavitareader.com/guides/*) — libraries, file naming, users and OPDS.
 - [KOReader with Kavita](https://wiki.kavitareader.com/guides/3rdparty/koreader/) — the official KOReader setup guide.
+- [Kobo Sync](https://wiki.kavitareader.com/guides/features/kobo-sync/) — the official Kobo setup guide.
 
 ## Getting set up
 
 1. Run **Set Admin Password** and keep the username and password.
-2. To give Kavita your books, install FileBrowser Quantum or Nextcloud and put your books there. Kavita wants each series (or book) in its own folder inside the library folder.
-3. Run **Select Book Sources** and pick where they are.
-4. Open the **Web UI**, sign in, and add a library. Choose a folder under `/mnt/filebrowser` or `/mnt/nextcloud/data/{username}/files`.
+2. To give Kavita your books, put them in a StartOS shared volume (**Settings > Shared Volumes**) and give Kavita access to it, or install FileBrowser Quantum or Nextcloud and put your books there. Kavita wants each series (or book) in its own folder inside the library folder.
+3. For FileBrowser Quantum or Nextcloud, run **Select Book Sources** and pick where they are. Shared volumes need no action: they are available as soon as Kavita has access.
+4. Open the **Web UI**, sign in, and add a library. Choose a folder under `/mnt/volumes/<volume name>`, `/mnt/filebrowser` or `/mnt/nextcloud/data/{username}/files`.
+
+If you rename a shared volume in StartOS, edit your Kavita library to use its new `/mnt/volumes/<new name>` path.
 
 ## Connecting KOReader
 
-Run **Connect KOReader**. It lists your auth key and two addresses for each way of reaching the server. Enter them in full, including the key at the end.
+Run **Connect KOReader**. It lists your auth key, and for each way of reaching the server an address, the two paths, and the two full addresses. To type into KOReader, enter the address, then the path, then the auth key; or copy the full address if you can paste it.
 
 If you have added a domain to the Web UI, use its `https://` address: it works from anywhere that can reach the domain.
 
@@ -34,6 +37,16 @@ Without a domain, use an address with an IP number while the reader is on your h
 Progress sync covers EPUB, PDF and comic archives. Kavita's guide advises against automatic sync, which can overwrite your place; push and pull progress yourself.
 
 Other people on your Kavita server use their own auth key, found in their user settings in Kavita.
+
+## Connecting a Kobo
+
+Kavita can sync books, reading progress and annotations with a Kobo e-reader.
+
+1. In Kavita's server settings, under **General**, set **Host Name** to the address the Kobo will use, for example the `https://` domain you added to the Web UI. Kavita builds the Kobo address from this setting.
+2. Open your account's **Kobo Sync** page in Kavita, choose what to sync, and copy the Kobo Sync address.
+3. Connect the Kobo to a computer and open `.kobo/Kobo/Kobo eReader.conf`. Under `[OneStoreServices]`, set `api_endpoint=` to the copied address. Eject the Kobo and sync it.
+
+Kavita recommends Kobo Sync over `https://` only. Use a domain: an e-reader may not trust the certificate of an address without one. To undo, set `api_endpoint` back to `https://storeapi.kobo.com`.
 
 ## Actions
 

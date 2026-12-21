@@ -11,9 +11,10 @@ export const manifest = setupManifest({
   donationUrl: 'https://opencollective.com/kavita',
   description: { short, long },
   volumes: ['startos', 'config'],
+  sharedVolumes: true,
   images: {
     kavita: {
-      source: { dockerTag: 'jvmilazz0/kavita:0.9.1' },
+      source: { dockerTag: 'jvmilazz0/kavita:0.9.2' },
       arch: ['x86_64', 'aarch64'],
     },
   },

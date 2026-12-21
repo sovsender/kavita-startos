@@ -1,7 +1,7 @@
 import { store } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
-import { adminUsername, newPassword } from '../utils'
+import { adminUsername, newPassword, textField } from '../utils'
 
 export const setAdminPassword = sdk.Action.withoutInput(
   'set-admin-password',
@@ -33,26 +33,8 @@ export const setAdminPassword = sdk.Action.withoutInput(
       result: {
         type: 'group',
         value: [
-          {
-            type: 'single',
-            name: i18n('Username'),
-            description: null,
-            value: adminUsername,
-            masked: false,
-            copyable: true,
-            qr: false,
-            launchable: false,
-          },
-          {
-            type: 'single',
-            name: i18n('Password'),
-            description: null,
-            value: password,
-            masked: true,
-            copyable: true,
-            qr: false,
-            launchable: false,
-          },
+          textField(i18n('Username'), adminUsername),
+          textField(i18n('Password'), password, true),
         ],
       },
     }

@@ -44,7 +44,7 @@ Kavita keeps everything it writes in one volume; a second holds the package's ow
 | `config`  | `/kavita/config` | Embedded SQLite databases, settings, covers, logs, caches |
 | `startos` | not mounted      | `store.json`                                              |
 
-Selected book sources are mounted read-only under `/mnt`.
+Selected book sources are mounted read-only under `/mnt`. Shared volumes the user grants Kavita are mounted under `/mnt/volumes/<volume name>`, with the access (read-only or read/write) the grant gives. They are not package volumes and need StartOS 0.4.3 or later (`sharedVolumes: true` in the manifest).
 
 ## File Models
 
@@ -65,13 +65,13 @@ Both dependencies are optional and only needed to supply book files. Each is req
 
 ## Network Access and Interfaces
 
-One interface serves the web reader, the API, OPDS and KOReader progress sync.
+One interface serves the web reader, the API, OPDS, KOReader progress sync and Kobo Sync.
 
 | Interface | Type | Port | Protocol                  |
 | --------- | ---- | ---- | ------------------------- |
 | `ui`      | ui   | 5000 | HTTP, with TLS by StartOS |
 
-OPDS lives at `/api/opds/<auth key>` and progress sync at `/api/koreader/<auth key>`. The auth key in the path is the credential.
+OPDS lives at `/api/opds/<auth key>`, KOReader progress sync at `/api/koreader/<auth key>` and Kobo Sync at `/Kobo/<auth key>`. The auth key in the path is the credential.
 
 ## Installation and First-Run Flow
 
@@ -83,11 +83,11 @@ The user then sets the password through the task below, and adds libraries insid
 
 The actions cover the admin password, where books come from, and connecting KOReader.
 
-**Set Admin Password** (`set-admin-password`): run it at first setup, or when the admin password is lost. It generates a password, restarts a running service, and applies it once Kavita is up, using Kavita's own password-reset flow (the reset link is read from Kavita's log). Safe to repeat; each run replaces the password. The shown username is `admin` even if the account was renamed. If an `apply-password` step fails, check the service logs and run the action again.
+**Set Admin Password** (`set-admin-password`): run it at first setup, or when the admin password is lost. It generates a password, restarts a running service, and applies it once Kavita is up, using Kavita's own password-reset flow (the reset link is read from Kavita's log). Safe to repeat; each run replaces the password. Kavita signs the account out of its other browser sessions when the reset completes; clients that use an auth key (OPDS, KOReader, Kobo) stay connected. The shown username is `admin` even if the account was renamed. If an `apply-password` step fails, check the service logs and run the action again.
 
 **Select Book Sources** (`book-sources`): run it to give Kavita access to files in FileBrowser Quantum or Nextcloud. Restarts the service. Repeat-safe. Deselecting a source removes the mount; a library pointing into it will find no files.
 
-**Connect KOReader** (`koreader`): run it to get the admin's OPDS and progress sync addresses. Read-only and repeat-safe. It returns the auth key. It fails if the `StartOS` auth key was deleted or rotated in Kavita; the same addresses can then be built from the key under the user settings in Kavita. Other Kavita users get their own key there.
+**Connect KOReader** (`koreader`): run it to get the admin's OPDS and progress sync addresses. Read-only and repeat-safe. It returns the auth key, and for each address the base address, the OPDS and sync paths, and the two full URLs, so the parts can be typed one at a time. It fails if the `StartOS` auth key was deleted or rotated in Kavita; the same addresses can then be built from the key under the user settings in Kavita. Other Kavita users get their own key there.
 
 ## Tasks
 
@@ -97,22 +97,24 @@ There is one task.
 
 ## Health Checks
 
-One check reports whether Kavita answers.
+Two checks report whether Kavita answers and whether its shared volumes are mounted.
 
+- **Shared Volumes**: shown only while a volume is granted. Reports success when every granted volume is mounted, otherwise failure naming the ones that are not (offline drive or network share). A volume that is not mounted does not stop Kavita; a library pointing into it finds no files until the volume is back and Kavita restarts. Granting, revoking or renaming a volume restarts Kavita.
 - **Web Interface**: requests Kavita's health endpoint, with a 60 second grace period. The first start after an update can take longer while Kavita migrates its database; if it keeps failing, read the service logs.
 
 ## Backups and Restore
 
 Both volumes are copied as files.
 
-Kavita's `cache`, `cache-long` and `temp` folders are left out and rebuilt. Book files are not part of this backup: they belong to the service that supplies them, which must be backed up and installed separately.
+Kavita's `cache`, `cache-long` and `temp` folders are left out and rebuilt. Book files are not part of this backup: they belong to the service or shared volume that supplies them, which must be backed up and installed separately. A restored shared volume is a new copy with no grants.
 
 ## Limitations and Differences
 
-1. Books can only come from FileBrowser Quantum or Nextcloud. Kavita has read-only access.
+1. Books can only come from shared volumes, FileBrowser Quantum or Nextcloud. Access to the services is read-only; to shared volumes it is whatever the grant gives.
+   A library folder in Kavita is stored as a path, so renaming a shared volume breaks the libraries that use its old path; point them at the new name.
 2. Kavita is served at the root path; changing the base URL is not supported.
 3. Email (invites, send-to-device) and single sign-on are not set up by the package.
-4. The package does not set Kavita's host name setting, so addresses Kavita generates follow the address you are browsing with.
+4. The package does not set Kavita's host name setting, so addresses Kavita generates follow the address you are browsing with. Kobo Sync needs it set, in Kavita, to the address the Kobo uses.
 
 ---
 
@@ -129,6 +131,7 @@ volumes:
 file_models:
   - store.json
 startos_managed_env_vars: []
+shared_volumes: /mnt/volumes/<name>
 dependencies: [filebrowser, nextcloud]
 interfaces:
   ui: { type: ui, port: 5000 }
